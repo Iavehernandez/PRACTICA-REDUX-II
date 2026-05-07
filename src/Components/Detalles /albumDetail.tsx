@@ -1,0 +1,93 @@
+import { useParams } from "react-router-dom"
+import { useEffect, useState } from "react";
+import axios from "axios";
+import React from "react";
+
+type Album = {
+    idAlbum: string;
+    strAlbum: string;
+    strArtist: string;
+    intYearReleased: string;
+    strAlbumThumb: string;
+    strDescriptionEN: string;
+  };
+  
+  type Track = {
+    strTrack: string;
+    strArtist: string;
+    strAlbum: string;
+    idTrack: number;
+  };
+
+
+const AlbumDetail = () => {
+
+    const {id} = useParams();
+    const [album, setAlbum] = useState<Album | null> (null);
+    const [loading, setLoading] =  useState(false);
+    const [tracks, setTracks] = useState<Track[]>([])
+    const [error, setError] = useState<string | null>(null)
+    const urlDetailAlbum =  `https://www.theaudiodb.com/api/v1/json/2/album.php?m=${id}`;
+    const urlDetailsSongs = `https://www.theaudiodb.com/api/v1/json/2/track.php?m=${id}`;
+
+    useEffect(() => {
+        const FetchData = async () => {
+          
+            try {
+                setLoading(true);
+                setError(null);
+                const responseAlbum = await axios.get(urlDetailAlbum);
+
+                if (responseAlbum.data.album){
+                    setAlbum(responseAlbum.data.album[0])
+                } else {
+                    setAlbum(null)
+                    return;
+                }
+
+                const responseDetailSongs =  await axios.get(urlDetailsSongs);
+
+                if(responseDetailSongs.data.track){
+                   setTracks(responseDetailSongs.data.track)
+                } else{
+                    setTracks([]);
+                }
+
+            } catch {
+                setError("Hubo un problema al cargar los datos");
+            } finally {
+                setLoading(false);
+            }
+        }
+        FetchData();
+
+        console.log("ID recibido:", id);
+    }, [id]);
+
+
+  if (loading) return <p>Cargando...</p>;
+  if (error) return <p>{error}</p>;
+  if (!album) return <p>No hay datos</p>;
+
+    return (
+        <div className="contenedor-detalles">
+
+          <h2>{album.strAlbum}</h2>
+          <p>Artista: {album.strArtist}</p>
+          <p>Año: {album.intYearReleased}</p>
+          <img src={album.strAlbumThumb} alt={album.strAlbum} />
+          <p>{album.strDescriptionEN}</p>
+    
+          <h3>Canciones</h3>
+          <ul>
+            {tracks.map((track) => (
+              <li key={track.idTrack}>
+                {track.strTrack} - {track.strArtist}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );    
+}
+
+export default AlbumDetail;
