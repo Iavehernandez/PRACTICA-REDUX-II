@@ -1,4 +1,5 @@
 import React from "react";
+import { ContenedorAlbum, ContenedorDerecho, ImageAlbum } from "./styles";
 
 
 type Album = {
@@ -15,19 +16,19 @@ type LibraryProps = {
 
 const Library: React.FC<LibraryProps> = ({albums}) =>  {
  return (
-    <div className="library">
+    <ContenedorDerecho>
         <h2>Biblioteca</h2>
        {albums.length === 0 ? (
         <p>No hay albumes en la biblioteca</p>
        ): (
         albums.map((album) => (
-            <div key={album.idAlbum}>
-                 <img src={album.strAlbumThumb} alt={album.strAlbum} />
+            <ContenedorAlbum key={album.idAlbum}>
+                 <ImageAlbum src={album.strAlbumThumb} alt={album.strAlbum} />
                  <p>{album.strAlbum} - {album.strArtist}</p>
-            </div>
+            </ContenedorAlbum>
         ))
        )}
-    </div>
+    </ContenedorDerecho>
  )
 }
 

@@ -1,6 +1,8 @@
 import React, { Fragment } from "react";
 import useFetchSongs from "../../Hooks/useFetchSongs";
 import { Link } from "react-router-dom";
+import { AlbumImage } from "./styles";
+import { ContenedorAlbum } from "./styles";
 
 type AlbumProps = {
         artist: string;
@@ -26,12 +28,12 @@ const Album: React.FC<AlbumProps>  = ({artist, onAdd}) => {
                 return (
                 
                         <div key ={idAlbum} >
-                                <div className="contenedor-album">
-                                <img src={strAlbumThumb} className="img-album"/>
+                                <ContenedorAlbum>
+                                <AlbumImage src={strAlbumThumb} className="img-album"/>
                                 <p className="texto-album">{strAlbum} - {strArtist}</p>
                               {onAdd && <button onClick={() => onAdd(album)} className="boton-agregar">Agregar a la Biblioteca</button>}
                               <Link to={`/song/${album.idAlbum}`} className="link-detalles">Ver detalles</Link>
-                              </div>
+                              </ContenedorAlbum>
                         </div>
                 );
                 })}

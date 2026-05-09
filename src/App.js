@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from "react";
-import "./App.css";
 import Header from "./Components/Header/header";
 import SearchResults from "./Components/Results/results ";
 import { Route, Routes } from "react-router-dom";
 import Library from "./Components/Library/library";
 import AlbumDetail from "./Components/Detalles /albumDetail";
+import { ThemeProvider } from "styled-components";
+import Theme from "./Theme";
+import GlobalStyles from "./Theme/globalStyle";
+import ContenedorPrincipal from "./styles";
 
 const App = () => {
 
@@ -22,21 +25,23 @@ const App = () => {
 
 
   return (
+    <ThemeProvider theme={Theme}>
+      <GlobalStyles></GlobalStyles>
     <div className="App">
           <Header onSearch={setArtist}></Header> 
 
-          <div className="contenedor-principal">
-      <Routes>
+        <ContenedorPrincipal>
+          <Routes>
 
           <Route path="/" element={<SearchResults artist={artist} onAdd={addToLibrary}/>} />
           <Route path="/song/:id" element={<AlbumDetail />}/>
  
-      </Routes>
+           </Routes>
 
-      <Library albums={library}></Library>
-      </div>  
-      
+          <Library albums={library}></Library>
+      </ContenedorPrincipal>  
     </div>
+    </ThemeProvider>
   );
 };
 

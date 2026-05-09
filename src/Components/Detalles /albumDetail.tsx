@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom"
 import { useEffect, useState } from "react";
 import axios from "axios";
 import React from "react";
+import { AlbumCanciones, AlbumInfo, AlbumTitle, DetailImage, ListaCanciones } from "./styles";
 
 type Album = {
     idAlbum: string;
@@ -70,20 +71,20 @@ const AlbumDetail = () => {
   if (!album) return <p>No hay datos</p>;
 
     return (
-        <div className="contenedor-detalles">
+        <div>
 
-          <h2>{album.strAlbum}</h2>
-          <p>Artista: {album.strArtist}</p>
-          <p>Año: {album.intYearReleased}</p>
-          <img src={album.strAlbumThumb} alt={album.strAlbum} />
+          <AlbumTitle destacado={true}>{album.strAlbum}</AlbumTitle>
+          <AlbumInfo>Artista: {album.strArtist}</AlbumInfo>
+          <AlbumInfo>Año: {album.intYearReleased}</AlbumInfo>
+          <DetailImage src={album.strAlbumThumb} alt={album.strAlbum} />
           <p>{album.strDescriptionEN}</p>
     
-          <h3>Canciones</h3>
+          <AlbumCanciones>Canciones</AlbumCanciones>
           <ul>
             {tracks.map((track) => (
-              <li key={track.idTrack}>
+              <ListaCanciones key={track.idTrack}>
                 {track.strTrack} - {track.strArtist}
-              </li>
+              </ListaCanciones>
             ))}
           </ul>
         </div>
