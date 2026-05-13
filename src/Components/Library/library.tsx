@@ -1,12 +1,14 @@
 import React from "react";
-import { ContenedorAlbum, ContenedorDerecho, ImageAlbum } from "./styles";
+import { ContenedorAlbum, ContenedorDerecho, ImageAlbum, RemoveButton } from "./styles";
+import { useDispatch, useSelector } from "react-redux";
+import { removeSong } from "../../Redux/accions";
 
 
 type Album = {
     strAlbumThumb: string,
     strAlbum: string,
     strArtist: string,
-    idAlbum: number
+    idAlbum: string 
 }
 
 
@@ -14,17 +16,25 @@ type LibraryProps = {
     albums: Album [];
   };
 
-const Library: React.FC<LibraryProps> = ({albums}) =>  {
+const Library: React.FC<LibraryProps> = ({}) =>  {
+const dispatch = useDispatch();
+
+const songs = useSelector((state: any) => state.songs.songs);
+
+const handleSongRemove = (id: string ) =>{
+    dispatch(removeSong(id))
+}
  return (
     <ContenedorDerecho>
         <h2>Biblioteca</h2>
-       {albums.length === 0 ? (
+       {songs.length === 0 ? (
         <p>No hay albumes en la biblioteca</p>
        ): (
-        albums.map((album) => (
-            <ContenedorAlbum key={album.idAlbum}>
-                 <ImageAlbum src={album.strAlbumThumb} alt={album.strAlbum} />
-                 <p>{album.strAlbum} - {album.strArtist}</p>
+        songs.map((song: any) => (
+            <ContenedorAlbum key={song.id}>
+                 <ImageAlbum src={song.thumb} alt={song.title} />
+                 <p>{song.title} - {song.artist}</p>
+                 <RemoveButton onClick={() => handleSongRemove(song.id)}>Eliminar</RemoveButton>
             </ContenedorAlbum>
         ))
        )}

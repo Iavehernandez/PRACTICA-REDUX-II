@@ -3,6 +3,8 @@ import useFetchSongs from "../../Hooks/useFetchSongs";
 import { Link } from "react-router-dom";
 import { AlbumImage } from "./styles";
 import { ContenedorAlbum } from "./styles";
+import { useDispatch } from "react-redux";
+import { addSong } from "../../Redux/accions";
 
 type AlbumProps = {
         artist: string;
@@ -11,14 +13,40 @@ type AlbumProps = {
 
 
 
-const Album: React.FC<AlbumProps>  = ({artist, onAdd}) => {
+const Album: React.FC<AlbumProps>  = ({artist}) => {
+
+        const dispatch = useDispatch();
 
         const {albums, loading, error} = useFetchSongs(artist);       
 
         const renderLoading = () => <p>Cargando Canciones</p>
         const renderError = () => <p>Error al cargar la página</p>
 
+
+        interface AlbumType {
+                idAlbum: string;
+                strAlbum: string;
+                strArtist: string;
+                strAlbumThumb: string;
+              }
+              
+
+        
+
+
+        const handleSubmit = (album: AlbumType) =>{
+                dispatch(addSong({
+                        id: album.idAlbum,
+                        title: album.strAlbum,
+                        artist: album.strArtist,
+                        thumb: album.strAlbumThumb
+                        
+                }));
+        }
+
         const renderAlbum = () => (<section>
+        
+        
          {
 
         albums.map((album) =>{
@@ -31,7 +59,7 @@ const Album: React.FC<AlbumProps>  = ({artist, onAdd}) => {
                                 <ContenedorAlbum>
                                 <AlbumImage src={strAlbumThumb} className="img-album"/>
                                 <p className="texto-album">{strAlbum} - {strArtist}</p>
-                              {onAdd && <button onClick={() => onAdd(album)} className="boton-agregar">Agregar a la Biblioteca</button>}
+                            <button onClick={() => handleSubmit(album)} className="boton-agregar">Agregar a la Biblioteca</button>
                               <Link to={`/song/${album.idAlbum}`} className="link-detalles">Ver detalles</Link>
                               </ContenedorAlbum>
                         </div>

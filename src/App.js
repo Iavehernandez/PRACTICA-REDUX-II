@@ -38,7 +38,7 @@ const App = () => {
  
            </Routes>
 
-          <Library albums={library}></Library>
+          <Library></Library>
       </ContenedorPrincipal>  
     </div>
     </ThemeProvider>

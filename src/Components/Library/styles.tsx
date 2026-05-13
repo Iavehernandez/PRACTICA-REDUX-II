@@ -39,8 +39,18 @@ const ImageAlbum = styled.img`
     border-radius: 10px;
 `
 
+const RemoveButton = styled.button `
+    padding: 5px;
+    background-color: #999;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+`
+
 export {
   ContenedorDerecho,
   ContenedorAlbum,
-  ImageAlbum
+  ImageAlbum,
+  RemoveButton
 } 
