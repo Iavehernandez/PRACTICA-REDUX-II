@@ -1,55 +1,29 @@
 import React, { Fragment } from "react";
-import useFetchSongs from "../../Hooks/useFetchSongs";
+
 import { Link } from "react-router-dom";
 import { AlbumImage } from "./styles";
 import { ContenedorAlbum } from "./styles";
-import { useDispatch } from "react-redux";
-import { addSong } from "../../Redux/accions";
+import { useDispatch, useSelector } from "react-redux";
+import { addSong } from "../../Redux/slices/librarySlices";
 
-type AlbumProps = {
-        artist: string;
-        onAdd: any; // función opcional que no recibe parámetros y no devuelve nada
-      };
+const Album = () => {
 
+        const dispatch = useDispatch<any>();
 
-
-const Album: React.FC<AlbumProps>  = ({artist}) => {
-
-        const dispatch = useDispatch();
-
-        const {albums, loading, error} = useFetchSongs(artist);       
+        const {results, loading, error} = useSelector((state: any) => state.search);       
 
         const renderLoading = () => <p>Cargando Canciones</p>
-        const renderError = () => <p>Error al cargar la página</p>
+        const renderError = () => <p>{error}</p>
 
 
-        interface AlbumType {
-                idAlbum: string;
-                strAlbum: string;
-                strArtist: string;
-                strAlbumThumb: string;
-              }
               
-
-        
-
-
-        const handleSubmit = (album: AlbumType) =>{
-                dispatch(addSong({
-                        id: album.idAlbum,
-                        title: album.strAlbum,
-                        artist: album.strArtist,
-                        thumb: album.strAlbumThumb
-                        
-                }));
-        }
 
         const renderAlbum = () => (<section>
         
         
          {
 
-        albums.map((album) =>{
+        results.map((album: any) =>{
                 const {strAlbumThumb, strAlbum, strArtist, idAlbum} = album;
 
 
@@ -59,7 +33,7 @@ const Album: React.FC<AlbumProps>  = ({artist}) => {
                                 <ContenedorAlbum>
                                 <AlbumImage src={strAlbumThumb} className="img-album"/>
                                 <p className="texto-album">{strAlbum} - {strArtist}</p>
-                            <button onClick={() => handleSubmit(album)} className="boton-agregar">Agregar a la Biblioteca</button>
+                            <button onClick={() => dispatch(addSong(album))} className="boton-agregar">Agregar a la Biblioteca</button>
                               <Link to={`/song/${album.idAlbum}`} className="link-detalles">Ver detalles</Link>
                               </ContenedorAlbum>
                         </div>

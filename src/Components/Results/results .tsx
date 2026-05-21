@@ -3,18 +3,11 @@ import Album from "../Album/album";
 import { ContenedorIzquierdo } from './styles';
 
 
-
-
-type SearchResultsProps = {
-    artist: string;
-    onAdd: (album: any) => void;
-  };
-
-const SearchResults: React.FC<SearchResultsProps> = ({artist, onAdd}) =>{
+const SearchResults = () =>{
     return(
         <ContenedorIzquierdo>
             <h2>Resultados de Busqueda</h2>
-            <Album artist={artist} onAdd={onAdd}></Album>
+            <Album></Album>
         </ContenedorIzquierdo>
     )
 }
